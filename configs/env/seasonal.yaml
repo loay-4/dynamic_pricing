@@ -1,0 +1,31 @@
+# Main setting: a 26-week season, limited stock, one mid-season demand peak.
+#
+# The parameters are chosen so that the inventory constraint binds under the
+# optimal price. That matters more than it sounds: with generous stock or a high
+# salvage value the optimum degenerates to a constant price, dynamic programming
+# gains nothing over the best static price, and the whole comparison becomes
+# vacuous. Stock is set near 60% of the demand the season would generate at the
+# reference price, which puts the optimum in the region where withholding stock
+# for the peak is worth something.
+#
+# Under these values the exact adaptation gap -- optimal minus best constant
+# price -- is about 2.1% of optimal margin. See the methodology section of the
+# README for why a gap that small is the expected answer rather than a defect.
+horizon: 26
+unit_cost: 8.0
+initial_inventory: 300
+salvage_value: 1.0
+
+price_grid:
+  low: 10.0
+  high: 40.0
+  n_points: 31
+
+demand:
+  base_demand: 20.0
+  elasticity: 2.2
+  ref_price: 18.0
+  season_amplitude: 0.55
+  season_period: 26
+  season_phase: -6.5   # trough at t=0, peak at t=13
+  noise_scale: 0.40

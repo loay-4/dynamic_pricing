@@ -1,0 +1,20 @@
+# Validation regime: no stock limit and no seasonality, so periods decouple and
+# the margin-maximising price has the closed form c * e / (e - 1) = 14.67, whose
+# nearest grid point is 15.0. Used to confirm that the baselines recover a known
+# answer before their values on the constrained problem are trusted.
+horizon: 26
+unit_cost: 8.0
+initial_inventory: null
+salvage_value: 0.0
+
+price_grid:
+  low: 10.0
+  high: 40.0
+  n_points: 31
+
+demand:
+  base_demand: 20.0
+  elasticity: 2.2
+  ref_price: 18.0
+  season_amplitude: 0.0
+  noise_scale: 0.40
