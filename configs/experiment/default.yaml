@@ -1,0 +1,9 @@
+name: seasonal_comparison
+env: seasonal
+agents: [myopic, static, dp, bandit, ppo]
+
+base_seed: 20240501
+n_runs: 6
+checkpoints: 6
+n_rollout_episodes: 300
+output_dir: results

@@ -1,0 +1,10 @@
+# Reduced protocol for a fast end-to-end check; too few runs for real conclusions.
+name: quick
+env: seasonal
+agents: [myopic, static, dp, bandit_quick, ppo_quick]
+
+base_seed: 7
+n_runs: 2
+checkpoints: 2
+n_rollout_episodes: 50
+output_dir: results
