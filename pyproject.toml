@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dynpricing"
+version = "0.1.0"
+description = "Reinforcement learning for dynamic pricing under uncertain demand"
+requires-python = ">=3.11"
+dependencies = [
+    "gymnasium==0.29.1",
+    "numpy==1.26.4",
+    "scipy==1.12.0",
+    "pandas==2.2.2",
+    "matplotlib==3.8.4",
+    "pyyaml==6.0.1",
+]
+
+[project.optional-dependencies]
+rl = ["stable-baselines3==2.3.2", "torch==2.2.2"]
+serve = ["fastapi==0.111.0", "uvicorn==0.30.1", "pydantic==2.5.3"]
+dev = ["pytest==7.4.4", "ruff==0.4.4", "httpx==0.27.0"]
+
+[project.scripts]
+dynpricing = "dynpricing.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error::RuntimeWarning"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "NPY", "D"]
+# Docstring rules are kept for modules, classes and functions, where they carry
+# real information. They are dropped where enforcing them would only add noise:
+# empty package files, dunder methods, and one-line properties whose name already
+# says everything. D401 is dropped because noun-phrase summaries read better for
+# properties than forced imperatives.
+ignore = ["D102", "D104", "D105", "D107", "D401"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]

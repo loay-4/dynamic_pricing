@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+data/
+results/*
+!results/.gitkeep
+# The reference run is committed so the README renders on its own and the reported
+# numbers can be checked without re-running the experiment. Other runs are local.
+!results/seasonal_comparison/
