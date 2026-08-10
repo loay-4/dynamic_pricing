@@ -12,3 +12,6 @@ results/*
 # The reference run is committed so the README renders on its own and the reported
 # numbers can be checked without re-running the experiment. Other runs are local.
 !results/seasonal_comparison/
+
+# Local editor and tooling state
+.claude/
