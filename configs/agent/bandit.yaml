@@ -1,0 +1,4 @@
+kind: bandit
+total_timesteps: 100000
+inventory_bins: 10
+exploration: 1.0

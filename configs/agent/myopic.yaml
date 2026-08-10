@@ -1,0 +1,2 @@
+# Greedy one-step optimiser. No hyperparameters: it reads the true demand model.
+kind: myopic

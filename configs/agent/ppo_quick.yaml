@@ -1,0 +1,2 @@
+kind: ppo
+total_timesteps: 10000
